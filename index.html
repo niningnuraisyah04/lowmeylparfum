@@ -195,21 +195,76 @@
 
         <!-- Floral divider -->
         <div class="section-divider" aria-hidden="true">
-            <svg class="section-divider-svg" viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <line x1="20" y1="20" x2="170" y2="20" stroke="#E8DDD0" stroke-width="1" stroke-linecap="round"/>
-                <line x1="230" y1="20" x2="380" y2="20" stroke="#E8DDD0" stroke-width="1" stroke-linecap="round"/>
+            <svg class="section-divider-svg" id="floral-divider" viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                <line class="draw-stroke" x1="20" y1="20" x2="170" y2="20" stroke="#E8DDD0" stroke-width="1" stroke-linecap="round"/>
+                <line class="draw-stroke" x1="230" y1="20" x2="380" y2="20" stroke="#E8DDD0" stroke-width="1" stroke-linecap="round"/>
                 <g fill="#F3D6D6" stroke="#D8B0B0" stroke-width="0.8">
-                    <ellipse cx="200" cy="14" rx="4.5" ry="7" />
-                    <ellipse cx="200" cy="26" rx="4.5" ry="7" />
-                    <ellipse cx="194" cy="20" rx="7" ry="4.5" />
-                    <ellipse cx="206" cy="20" rx="7" ry="4.5" />
-                    <circle cx="200" cy="20" r="2.5" fill="#EAC9A8" stroke="#D8B68A"/>
+                    <ellipse class="draw-stroke" cx="200" cy="14" rx="4.5" ry="7" />
+                    <ellipse class="draw-stroke" cx="200" cy="26" rx="4.5" ry="7" />
+                    <ellipse class="draw-stroke" cx="194" cy="20" rx="7" ry="4.5" />
+                    <ellipse class="draw-stroke" cx="206" cy="20" rx="7" ry="4.5" />
+                    <circle class="draw-stroke" cx="200" cy="20" r="2.5" fill="#EAC9A8" stroke="#D8B68A"/>
                 </g>
-                <circle cx="176" cy="20" r="1.5" fill="#D8BFD8"/>
-                <circle cx="224" cy="20" r="1.5" fill="#D8BFD8"/>
-                <path d="M150 20c4-4 10-4 14 0-4 4-10 4-14 0z" fill="#F8E8E8" stroke="#E8DDD0" stroke-width="0.8"/>
-                <path d="M236 20c4-4 10-4 14 0-4 4-10 4-14 0z" fill="#F8E8E8" stroke="#E8DDD0" stroke-width="0.8"/>
+                <circle class="draw-stroke" cx="176" cy="20" r="1.5" fill="#D8BFD8"/>
+                <circle class="draw-stroke" cx="224" cy="20" r="1.5" fill="#D8BFD8"/>
+                <path class="draw-stroke" d="M150 20c4-4 10-4 14 0-4 4-10 4-14 0z" fill="#F8E8E8" stroke="#E8DDD0" stroke-width="0.8"/>
+                <path class="draw-stroke" d="M236 20c4-4 10-4 14 0-4 4-10 4-14 0z" fill="#F8E8E8" stroke="#E8DDD0" stroke-width="0.8"/>
             </svg>
+        </div>
+
+        <!-- Scent ticker (decorative) -->
+        <div class="scent-ticker" aria-hidden="true">
+            <div class="scent-ticker-track" id="scent-ticker-track">
+                <span class="scent-ticker-item">Floral</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Fruity</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Powdery</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Gourmand</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Woody</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Musk</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <!-- duplicate for seamless loop -->
+                <span class="scent-ticker-item">Floral</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Fruity</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Powdery</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Gourmand</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Woody</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+                <span class="scent-ticker-item">Musk</span>
+                <span class="scent-ticker-sep" aria-hidden="true">
+                    <svg viewBox="0 0 12 12" width="10" height="10" xmlns="http://www.w3.org/2000/svg" focusable="false"><path d="M6 2c1-2 3-2 4 0 1 2-1 4-2 5-1-1-3-3-2-5z" fill="#D8B0B0"/></svg>
+                </span>
+            </div>
         </div>
 
         <!-- About section -->
@@ -263,8 +318,11 @@
                         <!-- TODO: replace with the real brand story -->
                         <p>Lowmeyl lahir dari kecintaan pada aroma lembut yang menyentuh hati. Setiap botol diracik dengan paduan note harmonis untuk menemani momen berharga Anda.</p>
                         <p>Pesan langsung dari situs ini: pilih parfum, tambahkan ke keranjang, lalu isi detail pengiriman. Kirim pesanan lewat <strong>WhatsApp</strong> atau <strong>Instagram</strong> <a href="https://instagram.com/lowmeyl" target="_blank" rel="noopener noreferrer">@lowmeyl</a>, dan pembayaran disepakati lewat chat setelah pesanan terkirim.</p>
-                        <ul class="about-facts" aria-label="Fakta singkat Lowmeyl">
-                            <li class="about-fact">8 aroma pilihan</li>
+                        <ul class="about-facts" aria-label="Fakta singkat Lowmeyl" id="about-facts">
+                            <li class="about-fact">
+                                <span class="sr-only">8 aroma pilihan</span>
+                                <span class="about-fact-visual" aria-hidden="true"><span class="fact-number" data-count="8">8</span> aroma pilihan</span>
+                            </li>
                             <li class="about-fact">Untuk santai dan formal</li>
                             <li class="about-fact">Pesan lewat WhatsApp atau Instagram</li>
                         </ul>

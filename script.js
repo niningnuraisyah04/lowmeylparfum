@@ -811,18 +811,33 @@
                 grid.appendChild(createProductCard(p));
             });
 
-            // Soft fade-in for cards after filter/render (motion gated in CSS)
-            if (!prefersReducedMotion()) {
-                var cards = grid.querySelectorAll('.product-card');
-                Array.prototype.forEach.call(cards, function (card) {
-                    card.classList.add('is-entering');
-                });
-                raf(function () {
+            var cards = grid.querySelectorAll('.product-card');
+
+            // First render: scroll-reveal once (staggered). Later renders (filter/sort):
+            // quick fade only so cards never stay invisible.
+            if (!initialProductRenderDone) {
+                initialProductRenderDone = true;
+                if (!prefersReducedMotion() && 'IntersectionObserver' in window) {
                     Array.prototype.forEach.call(cards, function (card) {
-                        card.classList.add('is-visible');
-                        card.classList.remove('is-entering');
+                        card.classList.add('reveal-pending');
                     });
-                });
+                    // Observe after layout so row positions are measurable.
+                    raf(function () {
+                        observeProductCards(cards);
+                    });
+                }
+            } else {
+                if (!prefersReducedMotion()) {
+                    Array.prototype.forEach.call(cards, function (card) {
+                        card.classList.add('is-entering');
+                    });
+                    raf(function () {
+                        Array.prototype.forEach.call(cards, function (card) {
+                            card.classList.add('is-visible');
+                            card.classList.remove('is-entering');
+                        });
+                    });
+                }
             }
         }
     }
@@ -905,6 +920,7 @@
         renderCart();
         updateCartBadge();
         popCartBadge();
+        wiggleCartIcon();
     }
 
     function removeFromCart(productId) {
@@ -1335,9 +1351,9 @@
 
         var notesGrid = document.createElement('div');
         notesGrid.className = 'notes-grid';
-        notesGrid.appendChild(createNoteBlock('Note Atas', product.topNotes));
-        notesGrid.appendChild(createNoteBlock('Note Tengah', product.middleNotes));
-        notesGrid.appendChild(createNoteBlock('Note Dasar', product.baseNotes));
+        notesGrid.appendChild(createNoteBlock('Note Atas', product.topNotes, 0));
+        notesGrid.appendChild(createNoteBlock('Note Tengah', product.middleNotes, 1));
+        notesGrid.appendChild(createNoteBlock('Note Dasar', product.baseNotes, 2));
         info.appendChild(notesGrid);
 
         var size = document.createElement('p');
@@ -1372,9 +1388,16 @@
         modalBody.appendChild(info);
     }
 
-    function createNoteBlock(titleText, notes) {
+    function createNoteBlock(titleText, notes, revealIndex) {
         var block = document.createElement('div');
         block.className = 'note-block';
+
+        // Staggered reveal in modal (motion gated in CSS)
+        if (typeof revealIndex === 'number' && !prefersReducedMotion()) {
+            block.classList.add('modal-note-reveal');
+            var delay = clampNumber(revealIndex * 100, 0, 400);
+            block.style.setProperty('--note-delay', delay + 'ms');
+        }
 
         var title = document.createElement('p');
         title.className = 'note-block-title';
@@ -1718,9 +1741,266 @@
     }
 
     /* ======================================================================
+       Motion: header shrink, reveal/count-up/divider/ticker observer,
+       cart icon wiggle, modal note reveal.
+       ====================================================================== */
+    var revealObserver = null;
+    var initialProductRenderDone = false;
+
+    function clampNumber(value, min, max) {
+        var n = Number(value);
+        if (isNaN(n)) return min;
+        if (n < min) return min;
+        if (n > max) return max;
+        return n;
+    }
+
+    function initHeaderShrink() {
+        var header = document.querySelector('.site-header');
+        if (!header) return;
+
+        var ticking = false;
+        function update() {
+            ticking = false;
+            if (window.scrollY > 40) {
+                header.classList.add('is-scrolled');
+            } else {
+                header.classList.remove('is-scrolled');
+            }
+        }
+
+        function onScroll() {
+            if (ticking) return;
+            ticking = true;
+            raf(update);
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        update();
+    }
+
+    function ensureRevealObserver() {
+        if (revealObserver || !('IntersectionObserver' in window)) {
+            return revealObserver;
+        }
+
+        revealObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                var el = entry.target;
+
+                // Ticker: pause when off-screen (not one-time)
+                if (el.classList.contains('scent-ticker')) {
+                    if (entry.isIntersecting) {
+                        el.classList.remove('is-paused');
+                    } else {
+                        el.classList.add('is-paused');
+                    }
+                    return;
+                }
+
+                if (!entry.isIntersecting) {
+                    return;
+                }
+
+                // Product card reveal (one-time)
+                if (el.classList.contains('product-card') && el.classList.contains('reveal-pending')) {
+                    el.classList.add('is-revealed');
+                    el.classList.remove('reveal-pending');
+                    revealObserver.unobserve(el);
+                    return;
+                }
+
+                // Count-up facts (one-time)
+                if (el.id === 'about-facts') {
+                    runFactsCountUp(el);
+                    revealObserver.unobserve(el);
+                    return;
+                }
+
+                // Divider draw (one-time)
+                if (el.id === 'floral-divider') {
+                    el.classList.add('is-drawn');
+                    revealObserver.unobserve(el);
+                    return;
+                }
+            });
+        }, { threshold: 0.15 });
+
+        return revealObserver;
+    }
+
+    function observeProductCards(cards) {
+        var obs = ensureRevealObserver();
+        if (!obs || prefersReducedMotion()) {
+            // No observer or reduced motion: ensure visible
+            Array.prototype.forEach.call(cards, function (card) {
+                card.classList.remove('reveal-pending');
+                card.classList.add('is-revealed');
+            });
+            return;
+        }
+
+        // Stagger by row: group by offsetTop
+        var rows = [];
+        Array.prototype.forEach.call(cards, function (card) {
+            var top = card.offsetTop;
+            var row = null;
+            for (var i = 0; i < rows.length; i++) {
+                if (Math.abs(rows[i].top - top) < 8) {
+                    row = rows[i];
+                    break;
+                }
+            }
+            if (!row) {
+                row = { top: top, items: [] };
+                rows.push(row);
+            }
+            row.items.push(card);
+        });
+
+        rows.forEach(function (row) {
+            row.items.forEach(function (card, index) {
+                var delay = clampNumber(index * 70, 0, 500);
+                card.style.setProperty('--reveal-delay', delay + 'ms');
+                obs.observe(card);
+            });
+        });
+    }
+
+    function runFactsCountUp(container) {
+        var numEl = container.querySelector('.fact-number[data-count]');
+        if (!numEl) return;
+        var target = parseInt(numEl.getAttribute('data-count'), 10);
+        if (isNaN(target) || target <= 0) return;
+
+        // Reduced motion or no rAF: show final value immediately
+        if (prefersReducedMotion()) {
+            numEl.textContent = String(target);
+            return;
+        }
+
+        var duration = 900;
+        var start = null;
+        numEl.textContent = '0';
+
+        function step(timestamp) {
+            if (!start) start = timestamp;
+            var progress = Math.min((timestamp - start) / duration, 1);
+            // ease-out
+            var eased = 1 - Math.pow(1 - progress, 3);
+            var value = Math.round(eased * target);
+            numEl.textContent = String(value);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            } else {
+                numEl.textContent = String(target);
+            }
+        }
+
+        window.requestAnimationFrame(step);
+    }
+
+    function initDividerDraw() {
+        var divider = document.getElementById('floral-divider');
+        if (!divider) return;
+        var strokes = divider.querySelectorAll('.draw-stroke');
+        if (!strokes.length) return;
+
+        Array.prototype.forEach.call(strokes, function (stroke, index) {
+            var len = 1;
+            try {
+                if (typeof stroke.getTotalLength === 'function') {
+                    len = Math.ceil(stroke.getTotalLength());
+                }
+            } catch (err) {
+                len = 1;
+            }
+            len = clampNumber(len, 1, 1000);
+            stroke.style.setProperty('--draw-len', len);
+            stroke.style.setProperty('--draw-delay', clampNumber(index * 40, 0, 400) + 'ms');
+        });
+
+        divider.classList.add('draw-ready');
+
+        if (prefersReducedMotion()) {
+            divider.classList.add('is-drawn');
+            return;
+        }
+
+        var obs = ensureRevealObserver();
+        if (obs) {
+            obs.observe(divider);
+        } else {
+            divider.classList.add('is-drawn');
+        }
+    }
+
+    function initFactsObserver() {
+        var facts = document.getElementById('about-facts');
+        if (!facts) return;
+
+        if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+            // Keep final value (already in HTML). No animation.
+            var numEl = facts.querySelector('.fact-number[data-count]');
+            if (numEl) {
+                var target = parseInt(numEl.getAttribute('data-count'), 10);
+                if (!isNaN(target)) numEl.textContent = String(target);
+            }
+            return;
+        }
+
+        var obs = ensureRevealObserver();
+        if (obs) {
+            obs.observe(facts);
+        }
+    }
+
+    function initTicker() {
+        var ticker = document.querySelector('.scent-ticker');
+        if (!ticker) return;
+
+        // Pause on hover is handled by CSS. Also pause when off-screen / tab hidden.
+        if (prefersReducedMotion()) {
+            ticker.classList.add('is-paused');
+            return;
+        }
+
+        var obs = ensureRevealObserver();
+        if (obs) {
+            obs.observe(ticker);
+        }
+
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                ticker.classList.add('is-paused');
+            } else {
+                // Only unpause if in viewport; observer will also correct it.
+                // Check a simple viewport intersection.
+                var rect = ticker.getBoundingClientRect();
+                var inView = rect.bottom > 0 && rect.top < (window.innerHeight || document.documentElement.clientHeight);
+                if (inView) {
+                    ticker.classList.remove('is-paused');
+                }
+            }
+        });
+    }
+
+    function wiggleCartIcon() {
+        var btn = document.getElementById('cart-btn');
+        if (!btn || prefersReducedMotion()) return;
+        btn.classList.remove('is-wiggling');
+        // Force reflow to restart animation
+        void btn.offsetWidth;
+        btn.classList.add('is-wiggling');
+    }
+
+    /* ======================================================================
        Event wiring
        ====================================================================== */
     function init() {
+        // Progressive enhancement marker (used by CSS to avoid hiding content when JS fails)
+        document.documentElement.classList.add('js');
+
         var searchInput = document.getElementById('search-input');
         var categorySelect = document.getElementById('filter-category');
         var scentSelect = document.getElementById('filter-scent');
@@ -1854,6 +2134,15 @@
         cartBtn.addEventListener('click', function () {
             openCart(cartBtn);
         });
+        cartBtn.addEventListener('animationend', function (e) {
+            if (e.target && e.target.classList && e.target.classList.contains('cart-count')) {
+                cartBtn.classList.remove('is-wiggling');
+            }
+            // Wiggle animation runs on the SVG
+            if (e.target && e.target.nodeName && e.target.nodeName.toLowerCase() === 'svg') {
+                cartBtn.classList.remove('is-wiggling');
+            }
+        });
         cartClose.addEventListener('click', closeCart);
         cartBrowse.addEventListener('click', function () {
             closeCart();
@@ -1954,6 +2243,12 @@
         render();
         renderCart();
         updateCartBadge();
+
+        // Motion enhancements (all guarded for reduced motion / unsupported observers)
+        initHeaderShrink();
+        initDividerDraw();
+        initFactsObserver();
+        initTicker();
     }
 
     if (document.readyState === 'loading') {
