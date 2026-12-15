@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (if you ever add tooling)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Build artifacts
+dist/
+build/
+
+# Logs
+*.log

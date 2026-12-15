@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO: title and description -->
+    <title>Lowmeyl Parfum — Katalog Wewangian Lembut</title>
+    <meta name="description" content="Jelajahi katalog parfum Lowmeyl. Wewangian lembut dengan aroma bunga, musk, dan gourmand. Pesan via WhatsApp atau Instagram @lowmeylparfum.">
+    <meta name="author" content="Lowmeyl Parfum">
+
+    <!-- Open Graph for social sharing -->
+    <meta property="og:title" content="Lowmeyl Parfum — Katalog Wewangian Lembut">
+    <meta property="og:description" content="Jelajahi katalog parfum Lowmeyl. Wewangian lembut dengan aroma bunga, musk, dan gourmand. Pesan via WhatsApp atau Instagram @lowmeylparfum.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+
+    <!-- Strict Content Security Policy: no inline scripts, no inline styles -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self';">
+
+    <!-- SVG favicon -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
+    <!-- Stylesheet (relative path for GitHub Pages subfolder compatibility) -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Skip link for keyboard users -->
+    <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="brand" aria-label="Lowmeyl Parfum — Beranda">Lowmeyl</a>
+            <nav class="main-nav" aria-label="Navigasi utama">
+                <a href="#produk">Produk</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="header-actions">
+                <a href="https://instagram.com/lowmeylparfum" target="_blank" rel="noopener noreferrer" class="ig-link">
+                    Instagram
+                </a>
+                <button type="button" class="cart-btn" id="cart-btn" aria-label="Buka keranjang (0 item)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 01-8 0"></path>
+                    </svg>
+                    <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- Hero section -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-eyebrow">Lowmeyl Parfum</p>
+                    <h1 class="hero-title">Temukan wangi yang terasa seperti kamu</h1>
+                    <p class="hero-tagline">Pilih dari 8 aroma bunga, musk, dan gourmand, lalu pesan langsung lewat WhatsApp.</p>
+                    <div class="hero-actions">
+                        <a href="#produk" class="btn btn-primary hero-cta">Lihat Koleksi</a>
+                        <div class="hero-quick-links" aria-label="Pilih suasana">
+                            <span class="hero-quick-label">Coba pilih:</span>
+                            <button type="button" class="hero-quick-link" data-occasion="santai">Untuk santai</button>
+                            <button type="button" class="hero-quick-link" data-occasion="formal">Untuk formal</button>
+                        </div>
+                    </div>
+                    <ul class="hero-highlights" aria-label="Keunggulan Lowmeyl">
+                        <li class="hero-highlight">
+                            <span class="hero-highlight-icon" aria-hidden="true">
+                                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4l2.5 2.5"/><circle cx="8" cy="8" r="5.5"/></svg>
+                            </span>
+                            <span class="hero-highlight-text">8 aroma pilihan</span>
+                        </li>
+                        <li class="hero-highlight">
+                            <span class="hero-highlight-icon" aria-hidden="true">
+                                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c1.5-2 3.5-2 5 0s3.5 2 5 0"/><path d="M3 5.5c1.5-2 3.5-2 5 0s3.5 2 5 0"/></svg>
+                            </span>
+                            <span class="hero-highlight-text">Santai &amp; formal</span>
+                        </li>
+                        <li class="hero-highlight">
+                            <span class="hero-highlight-icon" aria-hidden="true">
+                                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 7.5a5.5 5.5 0 0 1-8.1 4.8L2.5 13l.8-2.7A5.5 5.5 0 1 1 13.5 7.5z"/><path d="M6 6.5h4M6 8.5h2.5"/></svg>
+                            </span>
+                            <span class="hero-highlight-text">Pesan via WhatsApp</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="hero-visual" id="hero-visual"></div>
+            </div>
+        </section>
+
+        <!-- Product catalog -->
+        <section id="produk" class="products-section">
+            <div class="container">
+                <h2 class="section-title">Koleksi Parfum</h2>
+
+                <!-- Filter, search, and sort controls -->
+                <form class="controls" role="search" aria-label="Filter dan pencarian parfum" id="filter-form">
+                    <div class="control control-search">
+                        <label for="search-input">Cari Parfum</label>
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Nama parfum..."
+                            maxlength="50"
+                            autocomplete="off"
+                            aria-describedby="search-hint"
+                        >
+                        <span class="search-hint" id="search-hint">Maksimal 50 karakter.</span>
+                    </div>
+
+                    <div class="control">
+                        <label for="filter-category">Kategori</label>
+                        <select id="filter-category">
+                            <option value="">Semua kategori</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="filter-scent">Aroma</label>
+                        <select id="filter-scent">
+                            <option value="">Semua aroma</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="filter-price">Harga</label>
+                        <select id="filter-price">
+                            <option value="">Semua harga</option>
+                            <option value="0-200000">Di bawah Rp 200.000</option>
+                            <option value="200000-300000">Rp 200.000 — Rp 300.000</option>
+                            <option value="300000-9999999">Di atas Rp 300.000</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="filter-occasion">Suasana</label>
+                        <select id="filter-occasion">
+                            <option value="semua">Semua suasana</option>
+                            <option value="santai">Santai</option>
+                            <option value="formal">Formal</option>
+                            <option value="serbaguna">Serbaguna</option>
+                        </select>
+                    </div>
+
+                    <div class="control">
+                        <label for="sort-select">Urutkan</label>
+                        <select id="sort-select">
+                            <option value="default">Default</option>
+                            <option value="price-asc">Harga Terendah</option>
+                            <option value="price-desc">Harga Tertinggi</option>
+                            <option value="name-asc">Nama A-Z</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="clear-filters" class="btn btn-secondary">Hapus filter</button>
+                </form>
+
+                <!-- Product grid (populated by JavaScript) -->
+                <div id="product-grid" class="product-grid" role="list" aria-label="Daftar parfum Lowmeyl"></div>
+
+                <!-- No results message -->
+                <p id="no-results" class="no-results" hidden role="status" aria-live="polite">
+                    Parfum tidak ditemukan. Coba ubah filter atau kata kunci pencarian.
+                </p>
+            </div>
+        </section>
+
+        <!-- About section -->
+        <section id="tentang" class="about-section">
+            <div class="container">
+                <h2 class="section-title">Tentang Lowmeyl</h2>
+                <div class="about-content">
+                    <p>Lowmeyl adalah merek parfum independen yang lahir dari kecintaan pada aroma lembut dan menyentuh hati. Setiap botol diracik dengan paduan note yang harmonis, menghadirkan pengalaman wewangian yang elegan untuk wanita.</p>
+                    <p>Kami percaya parfum bukan sekadar aroma, melainkan cerita yang menemani setiap momen berharga Anda. Dari floral yang segar hingga gourmand yang menghangatkan, setiap varian Lowmeyl memiliki karakter unik yang siap menemani perjalanan Anda.</p>
+                    <p>Anda dapat memesan langsung dari situs ini: tambahkan parfum pilihan Anda ke keranjang, isi detail pengiriman, lalu kirim pesanan via WhatsApp atau Instagram <a href="https://instagram.com/lowmeylparfum" target="_blank" rel="noopener noreferrer">@lowmeylparfum</a>. Pembayaran disepakati lewat chat setelah pesanan terkirim.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ section -->
+        <section id="faq" class="faq-section">
+            <div class="container">
+                <h2 class="section-title">Pertanyaan Umum</h2>
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Bagaimana cara pemesanan?</summary>
+                        <p>Tambahkan parfum yang Anda inginkan ke keranjang dengan tombol "Tambah ke keranjang". Buka keranjang, isi detail pengiriman (nama, telepon, alamat, kota), lalu pilih "Pesan via WhatsApp" atau "Pesan via Instagram". Pesanan Anda akan terkirim dalam bentuk pesan yang sudah terisi otomatis.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Bagaimana pembayaran dilakukan?</summary>
+                        <p>Pembayaran dibahas lewat chat setelah pesanan terkirim. Kami menerima transfer bank dan e-wallet (DANA, OVO, GoPay). Detail rekening akan diberikan saat konfirmasi pesanan. Tidak ada pembayaran online di situs ini.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Berapa lama waktu pengiriman?</summary>
+                        <p>Pesanan diproses 1–2 hari kerja setelah pembayaran dikonfirmasi. Pengiriman memakan waktu 2–5 hari kerja tergantung lokasi Anda dan jasa kurir yang dipilih.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Apakah keranjang saya tersimpan?</summary>
+                        <p>Ya, isi keranjang disimpan di browser Anda (localStorage) sehingga tetap ada saat Anda kembali membuka situs. Data pengiriman (nama, alamat) tidak disimpan — hanya diisi saat pesanan dibuat.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Apakah produk original?</summary>
+                        <p>Ya, semua produk Lowmeyl adalah original dan dibuat dengan bahan berkualitas. Setiap botol dikemas dengan hati-hati sebelum dikirim.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Apakah bisa retur atau tukar?</summary>
+                        <p>Produk dapat ditukar jika mengalami kerusakan saat pengiriman. Hubungi kami via WhatsApp atau Instagram dalam 24 jam setelah menerima paket dengan melampirkan foto kerusakan.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand">Lowmeyl Parfum</p>
+            <div class="footer-actions">
+                <a href="https://wa.me/6281242760809?text=Halo%20Lowmeyl%2C%20saya%20mau%20tanya%20tentang%20parfum%20Lowmeyl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                    Tanya via WhatsApp
+                </a>
+                <a href="https://instagram.com/lowmeylparfum" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    Instagram @lowmeylparfum
+                </a>
+            </div>
+            <p class="footer-copy">&copy; 2024 Lowmeyl Parfum. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Product detail modal -->
+    <div id="modal" class="modal" hidden>
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Tutup detail parfum">Tutup</button>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Cart drawer -->
+    <div id="cart-drawer" class="cart-drawer" hidden>
+        <div class="cart-overlay" id="cart-overlay"></div>
+        <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+            <div class="cart-header">
+                <h2 id="cart-title" class="cart-title">Keranjang Belanja</h2>
+                <button type="button" class="cart-close" id="cart-close" aria-label="Tutup keranjang">Tutup</button>
+            </div>
+            <div class="cart-body" id="cart-body">
+                <!-- Empty state -->
+                <div class="cart-empty" id="cart-empty">
+                    <p>Keranjang masih kosong</p>
+                    <a href="#produk" class="btn btn-secondary" id="cart-browse">Lihat Koleksi</a>
+                </div>
+                <!-- Cart content (hidden until items exist) -->
+                <div class="cart-content" id="cart-content" hidden>
+                    <div class="cart-items" id="cart-items"></div>
+                    <div class="cart-summary">
+                        <div class="cart-total-row">
+                            <span>Total</span>
+                            <span class="cart-total" id="cart-total">Rp 0</span>
+                        </div>
+                        <button type="button" class="btn btn-link cart-clear-btn" id="cart-clear">Kosongkan keranjang</button>
+                    </div>
+                    <form class="order-form" id="order-form" novalidate>
+                        <h3>Detail Pengiriman</h3>
+                        <div class="form-field">
+                            <label for="cust-name">Nama Lengkap <span class="req" aria-hidden="true">*</span></label>
+                            <input type="text" id="cust-name" name="name" maxlength="60" required autocomplete="name" aria-describedby="err-name">
+                            <span class="form-error" id="err-name" role="alert" hidden></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-phone">Nomor Telepon <span class="req" aria-hidden="true">*</span></label>
+                            <input type="tel" id="cust-phone" name="phone" maxlength="16" required autocomplete="tel" aria-describedby="err-phone">
+                            <span class="form-error" id="err-phone" role="alert" hidden></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-address">Alamat Pengiriman <span class="req" aria-hidden="true">*</span></label>
+                            <textarea id="cust-address" name="address" maxlength="200" required autocomplete="street-address" rows="2" aria-describedby="err-address"></textarea>
+                            <span class="form-error" id="err-address" role="alert" hidden></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-city">Kota <span class="req" aria-hidden="true">*</span></label>
+                            <input type="text" id="cust-city" name="city" maxlength="60" required autocomplete="address-level2" aria-describedby="err-city">
+                            <span class="form-error" id="err-city" role="alert" hidden></span>
+                        </div>
+                        <div class="form-field">
+                            <label for="cust-note">Catatan (opsional)</label>
+                            <textarea id="cust-note" name="note" maxlength="150" rows="2" aria-describedby="err-note"></textarea>
+                            <span class="form-error" id="err-note" role="alert" hidden></span>
+                        </div>
+                        <div class="order-summary">
+                            <h3>Ringkasan Pesanan</h3>
+                            <div class="summary-items" id="summary-items"></div>
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span id="summary-total">Rp 0</span>
+                            </div>
+                        </div>
+                        <p class="payment-note">Pembayaran dibahas lewat chat setelah pesanan terkirim.</p>
+                        <div class="form-confirm" id="form-confirm" role="status" aria-live="polite" hidden></div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="order-wa">Pesan via WhatsApp</button>
+                            <button type="button" class="btn btn-secondary" id="order-ig">Pesan via Instagram</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Visually hidden aria-live region for cart count announcements -->
+    <span class="sr-only" aria-live="polite" id="cart-announce"></span>
+
+    <!-- Script (relative path, separate file per CSP) -->
+    <script src="./script.js"></script>
+</body>
+</html>
