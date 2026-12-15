@@ -25,7 +25,7 @@
        Change WHATSAPP_NUMBER to update the order destination.
        ====================================================================== */
     var WHATSAPP_NUMBER = '6281242760809';
-    var INSTAGRAM_URL = 'https://instagram.com/lowmeylparfum';
+    var INSTAGRAM_URL = 'https://instagram.com/lowmeyl';
     var WHATSAPP_URL_BASE = 'https://wa.me/' + WHATSAPP_NUMBER;
 
     /* Allowed values for the occasion filter (used for validation) */
@@ -724,6 +724,20 @@
             products.forEach(function (p) {
                 grid.appendChild(createProductCard(p));
             });
+
+            // Soft fade-in for cards after filter/render (motion gated in CSS)
+            if (!prefersReducedMotion()) {
+                var cards = grid.querySelectorAll('.product-card');
+                Array.prototype.forEach.call(cards, function (card) {
+                    card.classList.add('is-entering');
+                });
+                raf(function () {
+                    Array.prototype.forEach.call(cards, function (card) {
+                        card.classList.add('is-visible');
+                        card.classList.remove('is-entering');
+                    });
+                });
+            }
         }
     }
 
@@ -804,6 +818,7 @@
         saveCart();
         renderCart();
         updateCartBadge();
+        popCartBadge();
     }
 
     function removeFromCart(productId) {
@@ -855,6 +870,21 @@
             count += item.qty;
         });
         return count;
+    }
+
+    /* ======================================================================
+       Motion helpers
+       ====================================================================== */
+    function prefersReducedMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    }
+
+    function raf(fn) {
+        if (typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(fn);
+        } else {
+            fn();
+        }
     }
 
     /* ======================================================================
@@ -982,6 +1012,15 @@
             : 'Keranjang berisi ' + count + ' item';
     }
 
+    function popCartBadge() {
+        var countEl = document.getElementById('cart-count');
+        if (!countEl || prefersReducedMotion()) return;
+        countEl.classList.remove('is-pop');
+        // Force reflow so the animation can replay on rapid adds
+        void countEl.offsetWidth;
+        countEl.classList.add('is-pop');
+    }
+
     /* ======================================================================
        Order summary (read-only, inside the form)
        ====================================================================== */
@@ -1022,27 +1061,82 @@
     var cartOverlay = document.getElementById('cart-overlay');
     var cartCloseBtn = document.getElementById('cart-close');
     var cartTriggerEl = null;
+    var cartIsClosing = false;
+
+    function finishCloseCart() {
+        cartDrawer.hidden = true;
+        cartDrawer.classList.remove('is-open');
+        cartIsClosing = false;
+        if (modal.hidden) {
+            document.body.classList.remove('body-lock');
+        }
+    }
 
     function openCart(triggerEl) {
+        if (!cartDrawer.hidden && !cartIsClosing) {
+            return;
+        }
+        cartIsClosing = false;
         cartTriggerEl = triggerEl;
         cartDrawer.hidden = false;
-        document.body.style.overflow = 'hidden';
+        document.body.classList.add('body-lock');
         renderCart();
-        // Focus the close button
         cartCloseBtn.focus();
         document.addEventListener('keydown', onCartKeyDown);
         cartDrawer.addEventListener('click', onCartClick);
+
+        if (prefersReducedMotion()) {
+            cartDrawer.classList.add('is-open');
+        } else {
+            cartDrawer.classList.remove('is-open');
+            // Force reflow so the transition runs
+            void cartDrawer.offsetHeight;
+            cartDrawer.classList.add('is-open');
+        }
     }
 
     function closeCart() {
-        cartDrawer.hidden = true;
-        document.body.style.overflow = '';
+        if (cartDrawer.hidden || cartIsClosing) {
+            return;
+        }
         document.removeEventListener('keydown', onCartKeyDown);
         cartDrawer.removeEventListener('click', onCartClick);
-        if (cartTriggerEl && typeof cartTriggerEl.focus === 'function') {
-            cartTriggerEl.focus();
-            cartTriggerEl = null;
+
+        var trigger = cartTriggerEl;
+        cartTriggerEl = null;
+        if (trigger && typeof trigger.focus === 'function') {
+            trigger.focus();
         }
+
+        if (prefersReducedMotion()) {
+            finishCloseCart();
+            return;
+        }
+
+        cartIsClosing = true;
+        cartDrawer.classList.remove('is-open');
+
+        var handled = false;
+        var onEnd = function (e) {
+            if (e.target !== cartPanel || e.propertyName !== 'transform' || handled) {
+                return;
+            }
+            handled = true;
+            cartPanel.removeEventListener('transitionend', onEnd);
+            if (cartIsClosing) {
+                finishCloseCart();
+            }
+        };
+        cartPanel.addEventListener('transitionend', onEnd);
+
+        // Fallback in case transitionend does not fire
+        window.setTimeout(function () {
+            if (cartIsClosing && !handled) {
+                handled = true;
+                cartPanel.removeEventListener('transitionend', onEnd);
+                finishCloseCart();
+            }
+        }, 350);
     }
 
     function onCartClick(e) {
@@ -1098,6 +1192,7 @@
     var modalCloseBtn = document.getElementById('modal-close');
     var modalBackdrop = document.getElementById('modal-backdrop');
     var lastFocusedElement = null;
+    var modalIsClosing = false;
 
     function buildModalContent(product) {
         while (modalBody.firstChild) {
@@ -1212,28 +1307,83 @@
         return block;
     }
 
-    function openModal(product, triggerEl) {
-        lastFocusedElement = triggerEl;
-        buildModalContent(product);
-        modal.hidden = false;
-        document.body.style.overflow = 'hidden';
-        modalCloseBtn.focus();
-        document.addEventListener('keydown', onModalKeyDown);
-        modal.addEventListener('click', onModalClick);
-    }
-
-    function closeModal() {
+    function finishCloseModal() {
         modal.hidden = true;
-        document.body.style.overflow = '';
-        document.removeEventListener('keydown', onModalKeyDown);
-        modal.removeEventListener('click', onModalClick);
+        modal.classList.remove('is-open');
+        modalIsClosing = false;
+        if (cartDrawer.hidden) {
+            document.body.classList.remove('body-lock');
+        }
         while (modalBody.firstChild) {
             modalBody.removeChild(modalBody.firstChild);
         }
-        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-            lastFocusedElement.focus();
-            lastFocusedElement = null;
+    }
+
+    function openModal(product, triggerEl) {
+        if (!modal.hidden && !modalIsClosing) {
+            return;
         }
+        modalIsClosing = false;
+        lastFocusedElement = triggerEl;
+        buildModalContent(product);
+        modal.hidden = false;
+        document.body.classList.add('body-lock');
+        modalCloseBtn.focus();
+        document.addEventListener('keydown', onModalKeyDown);
+        modal.addEventListener('click', onModalClick);
+
+        if (prefersReducedMotion()) {
+            modal.classList.add('is-open');
+        } else {
+            modal.classList.remove('is-open');
+            // Force reflow so the transition runs
+            void modal.offsetHeight;
+            modal.classList.add('is-open');
+        }
+    }
+
+    function closeModal() {
+        if (modal.hidden || modalIsClosing) {
+            return;
+        }
+        document.removeEventListener('keydown', onModalKeyDown);
+        modal.removeEventListener('click', onModalClick);
+
+        var trigger = lastFocusedElement;
+        lastFocusedElement = null;
+        if (trigger && typeof trigger.focus === 'function') {
+            trigger.focus();
+        }
+
+        if (prefersReducedMotion()) {
+            finishCloseModal();
+            return;
+        }
+
+        modalIsClosing = true;
+        modal.classList.remove('is-open');
+
+        var handled = false;
+        var onEnd = function (e) {
+            if (e.target !== modalDialog || e.propertyName !== 'opacity' || handled) {
+                return;
+            }
+            handled = true;
+            modalDialog.removeEventListener('transitionend', onEnd);
+            if (modalIsClosing) {
+                finishCloseModal();
+            }
+        };
+        modalDialog.addEventListener('transitionend', onEnd);
+
+        // Fallback in case transitionend does not fire
+        window.setTimeout(function () {
+            if (modalIsClosing && !handled) {
+                handled = true;
+                modalDialog.removeEventListener('transitionend', onEnd);
+                finishCloseModal();
+            }
+        }, 300);
     }
 
     function onModalClick(e) {
@@ -1422,7 +1572,7 @@
     function sendViaInstagram(message) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(message).then(function () {
-                showConfirm('Pesan disalin. Tempel pesan tersebut di DM Instagram @lowmeylparfum.');
+                showConfirm('Pesan disalin. Tempel pesan tersebut di DM Instagram @lowmeyl.');
                 window.open(INSTAGRAM_URL, '_blank', 'noopener,noreferrer');
             }).catch(function () {
                 showClipboardFallback(message);
@@ -1509,6 +1659,16 @@
         var heroVisual = document.getElementById('hero-visual');
         if (heroVisual) {
             heroVisual.appendChild(createHeroIllustration());
+        }
+
+        // Hero first-load reveal (classes trigger CSS transitions; gated by reduced-motion in CSS)
+        var heroAnims = document.querySelectorAll('.hero-anim');
+        if (heroAnims.length) {
+            raf(function () {
+                Array.prototype.forEach.call(heroAnims, function (el) {
+                    el.classList.add('is-visible');
+                });
+            });
         }
 
         var heroQuickLinks = document.querySelectorAll('.hero-quick-link[data-occasion]');

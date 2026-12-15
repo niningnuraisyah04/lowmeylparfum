@@ -8,7 +8,7 @@ Designed for deployment to GitHub Pages.
 > **WARNING — Sample data.** All product names, prices, descriptions, scent
 > notes, occasions, and illustrations in `script.js` are **fictional sample
 > data** and must be replaced with real product information before publishing.
-> The Instagram handle `@lowmeylparfum` and the WhatsApp number
+> The Instagram handle `@lowmeyl` and the WhatsApp number
 > `6281242760809` should also be verified as correct.
 
 > **WARNING — Public WhatsApp number.** The WhatsApp number is stored as a
@@ -181,7 +181,7 @@ Edit the CSS custom properties in `:root` at the top of `style.css`.
 
 ### Change Instagram link
 
-Search for `https://instagram.com/lowmeylparfum` in `index.html` and
+Search for `https://instagram.com/lowmeyl` in `index.html` and
 `script.js`, and replace with the correct URL if different.
 
 ## Browser support
