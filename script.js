@@ -316,10 +316,13 @@
        Hero illustration — three overlapping perfume bottles
        Built with createElementNS only. Reuses pastel colors from existing
        products (Rosée Blanche, Wisteria Dream, Velvet Peony).
-       Decorative extras are aria-hidden. Subtle float is handled in CSS and
-       respects prefers-reduced-motion.
+       Decorative extras are aria-hidden. Motion is CSS-only (transform/opacity)
+       and respects prefers-reduced-motion.
        ====================================================================== */
     function createHeroIllustration() {
+        var wrap = document.createElement('div');
+        wrap.className = 'hero-art-wrap';
+
         var svg = document.createElementNS(SVG_NS, 'svg');
         svg.setAttribute('viewBox', '0 0 400 360');
         svg.setAttribute('class', 'hero-art');
@@ -338,65 +341,108 @@
         appendEllipse(glow, { cx: 200, cy: 220, rx: 110, ry: 75, fill: '#FDF3F3', opacity: '0.9' });
         svg.appendChild(glow);
 
-        // Decorative sparkles and petals (aria-hidden)
-        var deco = document.createElementNS(SVG_NS, 'g');
-        deco.setAttribute('aria-hidden', 'true');
-        // sparkles
-        appendPath(deco, { d: 'M70 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', fill: '#E8C4C4', opacity: '0.8' });
-        appendPath(deco, { d: 'M330 90l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z', fill: '#D8BFD8', opacity: '0.8' });
-        appendPath(deco, { d: 'M320 260l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', fill: '#E8B4C8', opacity: '0.7' });
-        appendPath(deco, { d: 'M85 280l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z', fill: '#F4D4D4', opacity: '0.8' });
-        // petals
-        appendEllipse(deco, { cx: 52, cy: 150, rx: 8, ry: 4, fill: '#F8D7E0', opacity: '0.7', transform: 'rotate(-25 52 150)' });
-        appendEllipse(deco, { cx: 348, cy: 170, rx: 7, ry: 3.5, fill: '#D8BFD8', opacity: '0.7', transform: 'rotate(20 348 170)' });
-        appendEllipse(deco, { cx: 105, cy: 310, rx: 6, ry: 3, fill: '#E8B4C8', opacity: '0.6', transform: 'rotate(-10 105 310)' });
-        appendCircle(deco, { cx: 305, cy: 300, r: 3, fill: '#F8D7E0', opacity: '0.6' });
-        appendCircle(deco, { cx: 60, cy: 240, r: 2.5, fill: '#D8BFD8', opacity: '0.6' });
-        svg.appendChild(deco);
+        // Ground shadow (decorative)
+        var shadow = document.createElementNS(SVG_NS, 'g');
+        shadow.setAttribute('aria-hidden', 'true');
+        appendEllipse(shadow, { cx: 200, cy: 305, rx: 120, ry: 16, fill: '#D9CFC2', opacity: '0.45' });
+        svg.appendChild(shadow);
 
-        // Main bottle group (animated via CSS)
-        var group = document.createElementNS(SVG_NS, 'g');
-        group.setAttribute('class', 'hero-bottle-group');
+        // Falling petals (decorative, CSS-animated)
+        var petals = document.createElementNS(SVG_NS, 'g');
+        petals.setAttribute('aria-hidden', 'true');
+        var petalData = [
+            { x: 60, y: 40, rx: 7, ry: 3.5, fill: '#F8D7E0', cls: 'hero-petal hero-petal-t1' },
+            { x: 320, y: 30, rx: 6, ry: 3, fill: '#D8BFD8', cls: 'hero-petal hero-petal-t2' },
+            { x: 95, y: 70, rx: 5.5, ry: 3, fill: '#E8B4C8', cls: 'hero-petal hero-petal-t3' },
+            { x: 340, y: 60, rx: 6.5, ry: 3.2, fill: '#F3D6D6', cls: 'hero-petal hero-petal-t4' }
+        ];
+        petalData.forEach(function (p) {
+            var petal = document.createElementNS(SVG_NS, 'ellipse');
+            petal.setAttribute('cx', String(p.x));
+            petal.setAttribute('cy', String(p.y));
+            petal.setAttribute('rx', String(p.rx));
+            petal.setAttribute('ry', String(p.ry));
+            petal.setAttribute('fill', p.fill);
+            petal.setAttribute('class', p.cls);
+            petals.appendChild(petal);
+        });
+        svg.appendChild(petals);
 
-        // Ground shadow
-        appendEllipse(group, { cx: 200, cy: 305, rx: 120, ry: 16, fill: '#D9CFC2', opacity: '0.45' });
+        // Sparkles (decorative, CSS-animated)
+        var sparkles = document.createElementNS(SVG_NS, 'g');
+        sparkles.setAttribute('aria-hidden', 'true');
+        var sparkleData = [
+            { d: 'M70 70l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', fill: '#E8C4C4', cls: 'hero-sparkle hero-sparkle-t1' },
+            { d: 'M330 95l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z', fill: '#D8BFD8', cls: 'hero-sparkle hero-sparkle-t2' },
+            { d: 'M320 270l2 5 5 2-5 2-2 5-2-5-5-2 5-2z', fill: '#E8B4C8', cls: 'hero-sparkle hero-sparkle-t3' }
+        ];
+        sparkleData.forEach(function (s) {
+            var sp = document.createElementNS(SVG_NS, 'path');
+            sp.setAttribute('d', s.d);
+            sp.setAttribute('fill', s.fill);
+            sp.setAttribute('class', s.cls);
+            sparkles.appendChild(sp);
+        });
+        svg.appendChild(sparkles);
 
-        // Left bottle (smaller, behind) - Wisteria Dream color
-        drawHeroBottle(group, {
-            x: 70, y: 110, width: 90, height: 150, rx: 22,
-            capWidth: 34, capHeight: 22, neckWidth: 22, neckHeight: 14,
-            bodyColor: '#D8BFD8', labelWidth: 58, labelHeight: 38,
-            labelY: 175, name: 'WISTERia', size: '30 ml',
-            nameSize: 5.5, sizeSize: 4.5, opacity: 0.96
+        wrap.appendChild(svg);
+
+        // Bottles as real <button> elements (keyboard accessible).
+        // Each wraps a small SVG (bottle + mist). Positioned via CSS classes.
+        var bottles = [
+            {
+                posClass: 'hero-bottle-pos hero-bottle-pos-left hero-bottle-float hero-bottle-float-2',
+                label: 'Semprot parfum Wisteria Dream',
+                viewBox: '60 100 110 180',
+                mistX: 115, mistY: 118,
+                bottle: {
+                    x: 70, y: 110, width: 90, height: 150, rx: 22,
+                    capWidth: 34, capHeight: 22, neckWidth: 22, neckHeight: 14,
+                    bodyColor: '#D8BFD8', labelWidth: 58, labelHeight: 38,
+                    labelY: 175, name: 'WISTERIA', size: '30 ml',
+                    nameSize: 5.5, sizeSize: 4.5, opacity: 0.96
+                }
+            },
+            {
+                posClass: 'hero-bottle-pos hero-bottle-pos-right hero-bottle-float hero-bottle-float-3',
+                label: 'Semprot parfum Velvet Peony',
+                viewBox: '230 105 110 175',
+                mistX: 285, mistY: 123,
+                bottle: {
+                    x: 240, y: 115, width: 90, height: 145, rx: 22,
+                    capWidth: 34, capHeight: 22, neckWidth: 22, neckHeight: 14,
+                    bodyColor: '#E8B4C8', labelWidth: 58, labelHeight: 38,
+                    labelY: 178, name: 'VELVET', size: '50 ml',
+                    nameSize: 5.5, sizeSize: 4.5, opacity: 0.96
+                }
+            },
+            {
+                posClass: 'hero-bottle-pos hero-bottle-pos-center hero-bottle-float hero-bottle-float-1',
+                label: 'Semprot parfum Rosée Blanche',
+                viewBox: '130 60 140 230',
+                mistX: 200, mistY: 78,
+                bottle: {
+                    x: 140, y: 70, width: 120, height: 200, rx: 28,
+                    capWidth: 44, capHeight: 28, neckWidth: 30, neckHeight: 18,
+                    bodyColor: '#F8D7E0', labelWidth: 78, labelHeight: 50,
+                    labelY: 155, name: 'LOWMEYL', size: '50 ml',
+                    nameSize: 7.5, sizeSize: 5.5, opacity: 1
+                }
+            }
+        ];
+
+        bottles.forEach(function (cfg) {
+            wrap.appendChild(createHeroBottleButton(cfg));
         });
 
-        // Right bottle (smaller, behind) - Velvet Peony color
-        drawHeroBottle(group, {
-            x: 240, y: 115, width: 90, height: 145, rx: 22,
-            capWidth: 34, capHeight: 22, neckWidth: 22, neckHeight: 14,
-            bodyColor: '#E8B4C8', labelWidth: 58, labelHeight: 38,
-            labelY: 178, name: 'VELVET', size: '50 ml',
-            nameSize: 5.5, sizeSize: 4.5, opacity: 0.96
-        });
-
-        // Center bottle (largest, front) - Rosée Blanche color
-        drawHeroBottle(group, {
-            x: 140, y: 70, width: 120, height: 200, rx: 28,
-            capWidth: 44, capHeight: 28, neckWidth: 30, neckHeight: 18,
-            bodyColor: '#F8D7E0', labelWidth: 78, labelHeight: 50,
-            labelY: 155, name: 'LOWMEYL', size: '50 ml',
-            nameSize: 7.5, sizeSize: 5.5, opacity: 1
-        });
-
-        svg.appendChild(group);
-        return svg;
+        return wrap;
     }
 
     /**
      * Draw a single stylized perfume bottle into a parent SVG group.
      * All positions are absolute within the 400x360 hero viewBox.
      */
-    function drawHeroBottle(parent, opts) {
+    function drawHeroBottleShape(parent, opts) {
         var g = document.createElementNS(SVG_NS, 'g');
         g.setAttribute('opacity', String(opts.opacity));
 
@@ -407,43 +453,15 @@
         var neckY = capY + opts.capHeight;
         var bodyY = neckY + opts.neckHeight;
 
-        // Cap
-        appendRect(g, {
-            x: capX, y: capY, width: opts.capWidth, height: opts.capHeight,
-            rx: 5, fill: '#C9B8A8', stroke: '#9C8A7A', 'stroke-width': '1'
-        });
-        // Cap highlight
-        appendRect(g, {
-            x: capX + 4, y: capY + 3, width: opts.capWidth - 8, height: 4,
-            rx: 2, fill: '#FFFFFF', opacity: '0.45'
-        });
+        appendRect(g, { x: capX, y: capY, width: opts.capWidth, height: opts.capHeight, rx: 5, fill: '#C9B8A8', stroke: '#9C8A7A', 'stroke-width': '1' });
+        appendRect(g, { x: capX + 4, y: capY + 3, width: opts.capWidth - 8, height: 4, rx: 2, fill: '#FFFFFF', opacity: '0.45' });
+        appendRect(g, { x: neckX, y: neckY, width: opts.neckWidth, height: opts.neckHeight, fill: '#E8DDD0', stroke: '#9C8A7A', 'stroke-width': '1' });
+        appendRect(g, { x: opts.x, y: bodyY, width: opts.width, height: opts.height, rx: opts.rx, fill: opts.bodyColor, stroke: '#9C8A7A', 'stroke-width': '1.5' });
+        appendRect(g, { x: opts.x + 10, y: bodyY + 10, width: Math.max(10, opts.width * 0.12), height: opts.height - 20, rx: 6, fill: '#FFFFFF', opacity: '0.35' });
 
-        // Neck
-        appendRect(g, {
-            x: neckX, y: neckY, width: opts.neckWidth, height: opts.neckHeight,
-            fill: '#E8DDD0', stroke: '#9C8A7A', 'stroke-width': '1'
-        });
-
-        // Body
-        appendRect(g, {
-            x: opts.x, y: bodyY, width: opts.width, height: opts.height,
-            rx: opts.rx, fill: opts.bodyColor, stroke: '#9C8A7A', 'stroke-width': '1.5'
-        });
-
-        // Glass highlight
-        appendRect(g, {
-            x: opts.x + 10, y: bodyY + 10, width: Math.max(10, opts.width * 0.12),
-            height: opts.height - 20, rx: 6, fill: '#FFFFFF', opacity: '0.35'
-        });
-
-        // Label panel
         var labelX = cx - opts.labelWidth / 2;
-        appendRect(g, {
-            x: labelX, y: opts.labelY, width: opts.labelWidth, height: opts.labelHeight,
-            rx: 4, fill: '#FFFFFF', opacity: '0.9'
-        });
+        appendRect(g, { x: labelX, y: opts.labelY, width: opts.labelWidth, height: opts.labelHeight, rx: 4, fill: '#FFFFFF', opacity: '0.9' });
 
-        // Label text
         var nameText = document.createElementNS(SVG_NS, 'text');
         nameText.setAttribute('x', cx);
         nameText.setAttribute('y', opts.labelY + (opts.labelHeight / 2) - 1);
@@ -466,6 +484,74 @@
         g.appendChild(sizeText);
 
         parent.appendChild(g);
+    }
+
+    function createHeroMist(mistX, mistY) {
+        var mist = document.createElementNS(SVG_NS, 'g');
+        mist.setAttribute('class', 'hero-mist');
+        mist.setAttribute('aria-hidden', 'true');
+        var offsets = [
+            { dx: -8, dy: 0, r: 3.5 },
+            { dx: 0, dy: -4, r: 4.5 },
+            { dx: 9, dy: 0, r: 3.2 },
+            { dx: -3, dy: -10, r: 2.8 },
+            { dx: 5, dy: -12, r: 2.5 }
+        ];
+        offsets.forEach(function (o, i) {
+            var puff = document.createElementNS(SVG_NS, 'circle');
+            puff.setAttribute('cx', String(mistX + o.dx));
+            puff.setAttribute('cy', String(mistY + o.dy));
+            puff.setAttribute('r', String(o.r));
+            puff.setAttribute('fill', '#F3D6D6');
+            puff.setAttribute('opacity', '0');
+            puff.setAttribute('class', 'hero-mist-puff hero-mist-puff-' + (i + 1));
+            mist.appendChild(puff);
+        });
+        return mist;
+    }
+
+    function triggerHeroSpray(buttonEl) {
+        var puffs = buttonEl.querySelectorAll('.hero-mist-puff');
+        if (!puffs.length) return;
+        // Reduced motion: keep button functional, skip animation.
+        if (prefersReducedMotion()) {
+            return;
+        }
+        Array.prototype.forEach.call(puffs, function (puff) {
+            puff.classList.remove('is-spraying');
+            // force reflow to restart animation
+            void puff.getBBox();
+            puff.classList.add('is-spraying');
+        });
+    }
+
+    function createHeroBottleButton(config) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'hero-bottle-btn ' + config.posClass;
+        btn.setAttribute('aria-label', config.label);
+
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', config.viewBox);
+        svg.setAttribute('class', 'hero-bottle-svg');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+
+        svg.appendChild(createHeroMist(config.mistX, config.mistY));
+        drawHeroBottleShape(svg, config.bottle);
+        btn.appendChild(svg);
+
+        btn.addEventListener('click', function () {
+            triggerHeroSpray(btn);
+        });
+
+        btn.addEventListener('animationend', function (e) {
+            if (e.target && e.target.classList && e.target.classList.contains('hero-mist-puff')) {
+                e.target.classList.remove('is-spraying');
+            }
+        });
+
+        return btn;
     }
 
     /* ======================================================================

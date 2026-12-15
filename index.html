@@ -169,11 +169,48 @@
                 <div id="product-grid" class="product-grid" role="list" aria-label="Daftar parfum Lowmeyl"></div>
 
                 <!-- No results message -->
-                <p id="no-results" class="no-results" hidden role="status" aria-live="polite">
-                    Parfum tidak ditemukan. Coba ubah filter atau kata kunci pencarian.
-                </p>
+                <div id="no-results" class="no-results" hidden role="status" aria-live="polite">
+                    <div class="empty-illus-wrap" aria-hidden="true">
+                        <svg class="empty-illus" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <g fill="none" stroke="#C9B8A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="52" cy="54" r="22" fill="#FDF8F4"/>
+                                <line x1="68" y1="70" x2="86" y2="88"/>
+                                <circle cx="86" cy="88" r="5" fill="#F5EEE3"/>
+                            </g>
+                            <g>
+                                <rect x="42" y="40" width="20" height="8" rx="2" fill="#C9B8A8" stroke="#9C8A7A" stroke-width="1"/>
+                                <rect x="44" y="48" width="16" height="6" fill="#E8DDD0" stroke="#9C8A7A" stroke-width="1"/>
+                                <rect x="36" y="54" width="32" height="30" rx="7" fill="#F8D7E0" stroke="#9C8A7A" stroke-width="1.2"/>
+                                <rect x="39" y="58" width="4" height="22" rx="2" fill="#FFFFFF" opacity="0.4"/>
+                                <rect x="41" y="65" width="22" height="12" rx="2" fill="#FFFFFF" opacity="0.85"/>
+                                <text x="52" y="73" text-anchor="middle" fill="#8A7A6D" font-family="Georgia, serif" font-size="4.5">?</text>
+                            </g>
+                            <path d="M90 34c2-4 6-4 8 0 2 4-2 8-4 10-2-2-6-6-4-10z" fill="#F3D6D6" stroke="#D8B0B0" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <p class="no-results-text">Parfum tidak ditemukan. Coba ubah filter atau kata kunci pencarian.</p>
+                </div>
             </div>
         </section>
+
+        <!-- Floral divider -->
+        <div class="section-divider" aria-hidden="true">
+            <svg class="section-divider-svg" viewBox="0 0 400 40" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                <line x1="20" y1="20" x2="170" y2="20" stroke="#E8DDD0" stroke-width="1" stroke-linecap="round"/>
+                <line x1="230" y1="20" x2="380" y2="20" stroke="#E8DDD0" stroke-width="1" stroke-linecap="round"/>
+                <g fill="#F3D6D6" stroke="#D8B0B0" stroke-width="0.8">
+                    <ellipse cx="200" cy="14" rx="4.5" ry="7" />
+                    <ellipse cx="200" cy="26" rx="4.5" ry="7" />
+                    <ellipse cx="194" cy="20" rx="7" ry="4.5" />
+                    <ellipse cx="206" cy="20" rx="7" ry="4.5" />
+                    <circle cx="200" cy="20" r="2.5" fill="#EAC9A8" stroke="#D8B68A"/>
+                </g>
+                <circle cx="176" cy="20" r="1.5" fill="#D8BFD8"/>
+                <circle cx="224" cy="20" r="1.5" fill="#D8BFD8"/>
+                <path d="M150 20c4-4 10-4 14 0-4 4-10 4-14 0z" fill="#F8E8E8" stroke="#E8DDD0" stroke-width="0.8"/>
+                <path d="M236 20c4-4 10-4 14 0-4 4-10 4-14 0z" fill="#F8E8E8" stroke="#E8DDD0" stroke-width="0.8"/>
+            </svg>
+        </div>
 
         <!-- About section -->
         <section id="tentang" class="about-section">
@@ -307,6 +344,17 @@
             <div class="cart-body" id="cart-body">
                 <!-- Empty state -->
                 <div class="cart-empty" id="cart-empty">
+                    <div class="empty-illus-wrap" aria-hidden="true">
+                        <svg class="empty-illus empty-illus-bag" id="empty-cart-illus" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <g fill="none" stroke="#C9B8A8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M38 48h44l-4 42a6 6 0 0 1-6 5H48a6 6 0 0 1-6-5l-4-42z" fill="#F5EEE3"/>
+                                <path d="M50 48v-8a10 10 0 0 1 20 0v8"/>
+                                <path d="M46 58h28" stroke="#E3D6C8"/>
+                            </g>
+                            <path d="M78 34c2.5-5 7.5-5 10 0 2.5 5-2.5 10-5 12.5-2.5-2.5-7.5-7.5-5-12.5z" fill="#F3D6D6" stroke="#D8B0B0" stroke-width="1"/>
+                            <path d="M83 38v5" stroke="#D8B0B0" stroke-width="0.8"/>
+                        </svg>
+                    </div>
                     <p>Keranjang masih kosong</p>
                     <a href="#produk" class="btn btn-secondary" id="cart-browse">Lihat Koleksi</a>
                 </div>
