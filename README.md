@@ -189,6 +189,23 @@ Search for `https://instagram.com/lowmeyl` in `index.html` and
 Tested in current versions of Chrome, Firefox, and Safari. Uses standard
 features only (ES5/ES6 JavaScript, CSS Grid, Flexbox, `navigator.clipboard`).
 
+## Font credits
+
+This site uses two self-hosted typefaces (WOFF2 files in `./assets/fonts/`):
+
+- **Cormorant Garamond** — designed by Christian Thalmann (Catharsis Fonts). Used for headings and brand/display text.
+- **Jost** — designed by Owen Earl (indestructible type*). Used for body and UI text.
+
+Both fonts are licensed under the **SIL Open Font License 1.1 (OFL)**.
+The font files are self-hosted in this project (no Google Fonts, no CDN).
+
+Font files expected by `style.css` (latin subset):
+- `assets/fonts/cormorant-garamond-latin-500.woff2`
+- `assets/fonts/cormorant-garamond-latin-700.woff2`
+- `assets/fonts/jost-latin-400.woff2`
+- `assets/fonts/jost-latin-500.woff2`
+- `assets/fonts/jost-latin-600.woff2`
+
 ## License
 
 All rights reserved. This code is provided for the Lowmeyl brand only.

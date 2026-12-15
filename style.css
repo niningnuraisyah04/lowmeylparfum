@@ -1,7 +1,48 @@
 /* ==========================================================================
    Lowmeyl Parfum — Stylesheet
-   Pastel, feminine, elegant. System fonts only. No external resources.
+   Pastel, feminine, elegant. Self-hosted fonts (no external resources).
    ========================================================================== */
+
+/* Self-hosted fonts (latin subset, woff2) */
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("./assets/fonts/cormorant-garamond-latin-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Garamond";
+    src: url("./assets/fonts/cormorant-garamond-latin-700.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Jost";
+    src: url("./assets/fonts/jost-latin-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Jost";
+    src: url("./assets/fonts/jost-latin-500.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Jost";
+    src: url("./assets/fonts/jost-latin-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
 
 /* Design tokens */
 :root {
@@ -29,9 +70,13 @@
     --shadow-md: 0 4px 12px rgba(74, 63, 53, 0.10);
     --shadow-lg: 0 10px 30px rgba(74, 63, 53, 0.15);
 
-    /* Typography (system fonts only) */
-    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    --font-heading: Georgia, "Times New Roman", Times, serif;
+    /* Typography */
+    --font-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600; /* bold for body/UI (Jost) */
+    --weight-bold: 700;     /* bold for headings (Cormorant Garamond) */
 
     /* Layout */
     --container-max: 1200px;
@@ -78,9 +123,11 @@ html {
 body {
     font-family: var(--font-body);
     font-size: 16px;
-    line-height: 1.6;
+    font-weight: var(--weight-regular);
+    line-height: 1.7;
     color: var(--text);
     background-color: var(--bg);
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -91,8 +138,8 @@ body.body-lock {
 
 h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    font-weight: normal;
-    line-height: 1.3;
+    font-weight: var(--weight-bold);
+    line-height: 1.2;
     color: var(--text);
 }
 
@@ -103,6 +150,11 @@ a {
 
 a:hover {
     text-decoration: underline;
+}
+
+strong,
+b {
+    font-weight: var(--weight-semibold);
 }
 
 img {
@@ -177,7 +229,8 @@ img {
 
 .brand {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.85rem;
+    font-weight: var(--weight-bold);
     color: var(--text);
     letter-spacing: 0.5px;
 }
@@ -195,6 +248,7 @@ img {
 .main-nav a {
     color: var(--text-muted);
     font-size: 0.95rem;
+    font-weight: var(--weight-medium);
 }
 
 .main-nav a:hover {
@@ -204,7 +258,7 @@ img {
 
 .ig-link {
     color: var(--accent);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     font-size: 0.95rem;
 }
 
@@ -240,7 +294,7 @@ img {
     background: var(--accent);
     color: #FFFFFF;
     font-size: 0.7rem;
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     min-width: 18px;
     height: 18px;
     border-radius: var(--radius-full);
@@ -277,7 +331,7 @@ img {
     border-radius: var(--radius-full);
     font-family: var(--font-body);
     font-size: 0.95rem;
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     cursor: pointer;
     text-align: center;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.18s ease-out;
@@ -295,6 +349,7 @@ img {
     background-color: var(--accent);
     color: #FFFFFF;
     border-color: var(--accent);
+    font-weight: var(--weight-semibold);
 }
 
 .btn-primary:hover {
@@ -338,7 +393,7 @@ img {
 
 .hero-eyebrow {
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--accent);
@@ -346,17 +401,17 @@ img {
 }
 
 .hero-title {
-    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    font-size: clamp(2.4rem, 5vw, 4rem);
     margin-bottom: 16px;
-    letter-spacing: 0.5px;
-    line-height: 1.2;
+    letter-spacing: 0.3px;
+    line-height: 1.15;
 }
 
 .hero-tagline {
-    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    font-size: clamp(1.02rem, 1.8vw, 1.2rem);
     color: var(--text-muted);
     margin-bottom: 28px;
-    line-height: 1.7;
+    line-height: 1.75;
     max-width: 520px;
 }
 
@@ -479,7 +534,7 @@ img {
    Section titles
    ========================================================================== */
 .section-title {
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
     text-align: center;
     margin-bottom: 40px;
 }
@@ -519,7 +574,7 @@ img {
 .control label {
     font-size: 0.85rem;
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: var(--weight-semibold);
 }
 
 .control input,
@@ -622,8 +677,9 @@ img {
 }
 
 .card-name {
-    font-size: 1.25rem;
+    font-size: 1.45rem;
     color: var(--text);
+    line-height: 1.25;
 }
 
 .card-summary {
@@ -635,7 +691,7 @@ img {
 .card-price {
     font-size: 1.1rem;
     color: var(--accent);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     margin-top: 4px;
 }
 
@@ -648,6 +704,7 @@ img {
     color: var(--accent);
     font-family: var(--font-body);
     font-size: 0.9rem;
+    font-weight: var(--weight-medium);
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s;
 }
@@ -680,6 +737,7 @@ img {
     color: #FFFFFF;
     font-family: var(--font-body);
     font-size: 0.85rem;
+    font-weight: var(--weight-semibold);
     cursor: pointer;
     transition: background-color 0.2s;
 }
@@ -692,7 +750,7 @@ img {
 .occasion-badge {
     display: inline-block;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     padding: 3px 10px;
     border-radius: var(--radius-full);
     border: 1px solid transparent;
@@ -739,14 +797,89 @@ img {
     background: var(--surface-alt);
 }
 
-.about-content {
-    max-width: 760px;
+.about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 48px;
+    align-items: center;
+}
+
+.about-visual {
+    margin: 0;
+}
+
+.about-illustration-frame {
+    background: linear-gradient(180deg, var(--accent-bg) 0%, var(--surface) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.about-illustration {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
     margin: 0 auto;
 }
 
-.about-content p {
-    margin-bottom: 16px;
+.about-copy {
+    max-width: 38rem;
+}
+
+.about-lead {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+    line-height: 1.35;
     color: var(--text);
+    margin-bottom: 24px;
+    max-width: 20ch;
+}
+
+.about-copy p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.8;
+    max-width: 34rem;
+}
+
+.about-copy a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.about-facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px 0;
+    margin: 28px 0 32px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.about-fact {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0 20px;
+    position: relative;
+}
+
+.about-fact:first-child {
+    padding-left: 0;
+}
+
+.about-fact:not(:last-child) {
+    border-right: 1px solid var(--border);
+}
+
+.about-cta {
+    margin-top: 4px;
 }
 
 /* ==========================================================================
@@ -825,7 +958,8 @@ img {
 
 .footer-brand {
     font-family: var(--font-heading);
-    font-size: 1.5rem;
+    font-size: 1.85rem;
+    font-weight: var(--weight-bold);
 }
 
 .footer-copy {
@@ -906,6 +1040,7 @@ img {
     cursor: pointer;
     font-family: var(--font-body);
     font-size: 0.85rem;
+    font-weight: var(--weight-medium);
     color: var(--text);
     z-index: 2;
 }
@@ -942,7 +1077,7 @@ img {
 }
 
 .modal-info h2 {
-    font-size: 1.75rem;
+    font-size: 2.1rem;
 }
 
 .modal-category {
@@ -953,7 +1088,7 @@ img {
 .modal-price {
     font-size: 1.4rem;
     color: var(--accent);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
 }
 
 .modal-info h3 {
@@ -1102,6 +1237,7 @@ img {
     cursor: pointer;
     font-family: var(--font-body);
     font-size: 0.85rem;
+    font-weight: var(--weight-medium);
     color: var(--text);
 }
 
@@ -1150,7 +1286,7 @@ img {
 }
 
 .cart-item-name {
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     font-size: 0.95rem;
     color: var(--text);
 }
@@ -1207,14 +1343,14 @@ img {
     min-width: 28px;
     text-align: center;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: var(--weight-medium);
 }
 
 .cart-item-subtotal {
     margin-left: auto;
     font-size: 0.9rem;
     color: var(--accent);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
 }
 
 /* Cart summary */
@@ -1229,12 +1365,13 @@ img {
     justify-content: space-between;
     align-items: center;
     font-size: 1.1rem;
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     margin-bottom: 12px;
 }
 
 .cart-total {
     color: var(--accent);
+    font-weight: var(--weight-semibold);
 }
 
 /* Link-style button (clear cart) */
@@ -1276,7 +1413,7 @@ img {
     font-size: 0.85rem;
     color: var(--text-muted);
     margin-bottom: 4px;
-    font-weight: 500;
+    font-weight: var(--weight-semibold);
 }
 
 .req {
@@ -1340,7 +1477,7 @@ img {
 .summary-total {
     display: flex;
     justify-content: space-between;
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     border-top: 1px solid var(--border);
     padding-top: 8px;
     color: var(--accent);
@@ -1447,6 +1584,45 @@ img {
 
     .hero-art {
         max-width: 340px;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .about-visual {
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .about-copy {
+        max-width: none;
+    }
+
+    .about-lead {
+        max-width: none;
+    }
+
+    .about-copy p {
+        max-width: none;
+    }
+
+    .about-facts {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .about-fact {
+        padding: 0;
+    }
+
+    .about-fact:not(:last-child) {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 10px;
+        width: 100%;
     }
 
     .products-section,

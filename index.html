@@ -21,6 +21,10 @@
     <!-- SVG favicon -->
     <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
+    <!-- Preload key fonts (self-hosted, same-origin) -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/cormorant-garamond-latin-700.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/fonts/jost-latin-400.woff2">
+
     <!-- Stylesheet (relative path for GitHub Pages subfolder compatibility) -->
     <link rel="stylesheet" href="./style.css">
 </head>
@@ -175,10 +179,60 @@
         <section id="tentang" class="about-section">
             <div class="container">
                 <h2 class="section-title">Tentang Lowmeyl</h2>
-                <div class="about-content">
-                    <p>Lowmeyl adalah merek parfum independen yang lahir dari kecintaan pada aroma lembut dan menyentuh hati. Setiap botol diracik dengan paduan note yang harmonis, menghadirkan pengalaman wewangian yang elegan untuk wanita.</p>
-                    <p>Kami percaya parfum bukan sekadar aroma, melainkan cerita yang menemani setiap momen berharga Anda. Dari floral yang segar hingga gourmand yang menghangatkan, setiap varian Lowmeyl memiliki karakter unik yang siap menemani perjalanan Anda.</p>
-                    <p>Anda dapat memesan langsung dari situs ini: tambahkan parfum pilihan Anda ke keranjang, isi detail pengiriman, lalu kirim pesanan via WhatsApp atau Instagram <a href="https://instagram.com/lowmeyl" target="_blank" rel="noopener noreferrer">@lowmeyl</a>. Pembayaran disepakati lewat chat setelah pesanan terkirim.</p>
+                <div class="about-layout">
+                    <figure class="about-visual">
+                        <div class="about-illustration-frame">
+                            <svg class="about-illustration" viewBox="0 0 320 360" role="img" aria-labelledby="about-illus-title" xmlns="http://www.w3.org/2000/svg">
+                                <title id="about-illus-title">Ilustrasi botol parfum Lowmeyl</title>
+                                <g aria-hidden="true">
+                                    <ellipse cx="160" cy="190" rx="120" ry="95" fill="#F8E8E8" opacity="0.75"/>
+                                    <ellipse cx="160" cy="200" rx="88" ry="68" fill="#FDF3F3" opacity="0.9"/>
+                                    <path d="M55 85l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E8C4C4" opacity="0.8"/>
+                                    <path d="M268 95l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#D8BFD8" opacity="0.8"/>
+                                    <ellipse cx="58" cy="250" rx="7" ry="3.5" fill="#F8D7E0" opacity="0.7" transform="rotate(-20 58 250)"/>
+                                    <ellipse cx="270" cy="245" rx="6" ry="3" fill="#D8BFD8" opacity="0.65" transform="rotate(18 270 245)"/>
+                                    <circle cx="252" cy="70" r="3" fill="#F8D7E0" opacity="0.6"/>
+                                </g>
+                                <g aria-hidden="true">
+                                    <ellipse cx="160" cy="292" rx="95" ry="14" fill="#D9CFC2" opacity="0.45"/>
+                                    <!-- Back bottle -->
+                                    <g opacity="0.96">
+                                        <rect x="176" y="108" width="30" height="20" rx="5" fill="#C9B8A8" stroke="#9C8A7A" stroke-width="1"/>
+                                        <rect x="180" y="111" width="22" height="4" rx="2" fill="#FFFFFF" opacity="0.45"/>
+                                        <rect x="181" y="128" width="20" height="14" fill="#E8DDD0" stroke="#9C8A7A" stroke-width="1"/>
+                                        <rect x="156" y="142" width="80" height="132" rx="22" fill="#D8BFD8" stroke="#9C8A7A" stroke-width="1.5"/>
+                                        <rect x="164" y="152" width="9" height="112" rx="4.5" fill="#FFFFFF" opacity="0.35"/>
+                                        <rect x="168" y="185" width="56" height="40" rx="4" fill="#FFFFFF" opacity="0.9"/>
+                                        <text x="196" y="203" text-anchor="middle" fill="#6B5B4E" font-family="Georgia, 'Times New Roman', serif" font-size="6.5" letter-spacing="1">LOWMEYL</text>
+                                        <text x="196" y="216" text-anchor="middle" fill="#8A7A6D" font-family="Georgia, serif" font-size="5">30 ml</text>
+                                    </g>
+                                    <!-- Front bottle -->
+                                    <g>
+                                        <rect x="108" y="78" width="40" height="26" rx="6" fill="#C9B8A8" stroke="#9C8A7A" stroke-width="1"/>
+                                        <rect x="113" y="82" width="30" height="5" rx="2.5" fill="#FFFFFF" opacity="0.45"/>
+                                        <rect x="114" y="104" width="28" height="18" fill="#E8DDD0" stroke="#9C8A7A" stroke-width="1"/>
+                                        <rect x="86" y="122" width="104" height="160" rx="28" fill="#F8D7E0" stroke="#9C8A7A" stroke-width="1.5"/>
+                                        <rect x="96" y="134" width="11" height="136" rx="5.5" fill="#FFFFFF" opacity="0.35"/>
+                                        <rect x="100" y="176" width="76" height="48" rx="4" fill="#FFFFFF" opacity="0.9"/>
+                                        <text x="138" y="197" text-anchor="middle" fill="#6B5B4E" font-family="Georgia, 'Times New Roman', serif" font-size="7.5" letter-spacing="1.2">LOWMEYL</text>
+                                        <text x="138" y="212" text-anchor="middle" fill="#8A7A6D" font-family="Georgia, serif" font-size="5.5">50 ml</text>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                    </figure>
+                    <div class="about-copy">
+                        <p class="about-lead">Wewangian lembut untuk momen yang berharga.</p>
+                        <!-- TODO: replace with the real brand story -->
+                        <p>Lowmeyl lahir dari kecintaan pada aroma lembut yang menyentuh hati. Setiap botol diracik dengan paduan note harmonis untuk menemani momen berharga Anda.</p>
+                        <p>Pesan langsung dari situs ini: pilih parfum, tambahkan ke keranjang, lalu isi detail pengiriman. Kirim pesanan lewat <strong>WhatsApp</strong> atau <strong>Instagram</strong> <a href="https://instagram.com/lowmeyl" target="_blank" rel="noopener noreferrer">@lowmeyl</a>, dan pembayaran disepakati lewat chat setelah pesanan terkirim.</p>
+                        <ul class="about-facts" aria-label="Fakta singkat Lowmeyl">
+                            <li class="about-fact">8 aroma pilihan</li>
+                            <li class="about-fact">Untuk santai dan formal</li>
+                            <li class="about-fact">Pesan lewat WhatsApp atau Instagram</li>
+                        </ul>
+                        <a href="#produk" class="btn btn-primary about-cta">Lihat Koleksi</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -190,7 +244,7 @@
                 <div class="faq-list">
                     <details class="faq-item">
                         <summary>Bagaimana cara pemesanan?</summary>
-                        <p>Tambahkan parfum yang Anda inginkan ke keranjang dengan tombol "Tambah ke keranjang". Buka keranjang, isi detail pengiriman (nama, telepon, alamat, kota), lalu pilih "Pesan via WhatsApp" atau "Pesan via Instagram". Pesanan Anda akan terkirim dalam bentuk pesan yang sudah terisi otomatis.</p>
+                        <p>Tambahkan parfum yang Anda inginkan ke keranjang dengan tombol "Tambah ke keranjang". Buka keranjang, isi detail pengiriman (nama, telepon, alamat, kota), lalu pilih "Pesan via <strong>WhatsApp</strong>" atau "Pesan via <strong>Instagram</strong>". Pesanan Anda akan terkirim dalam bentuk pesan yang sudah terisi otomatis.</p>
                     </details>
                     <details class="faq-item">
                         <summary>Bagaimana pembayaran dilakukan?</summary>
@@ -210,7 +264,7 @@
                     </details>
                     <details class="faq-item">
                         <summary>Apakah bisa retur atau tukar?</summary>
-                        <p>Produk dapat ditukar jika mengalami kerusakan saat pengiriman. Hubungi kami via WhatsApp atau Instagram dalam 24 jam setelah menerima paket dengan melampirkan foto kerusakan.</p>
+                        <p>Produk dapat ditukar jika mengalami kerusakan saat pengiriman. Hubungi kami via <strong>WhatsApp</strong> atau <strong>Instagram</strong> dalam 24 jam setelah menerima paket dengan melampirkan foto kerusakan.</p>
                     </details>
                 </div>
             </div>
